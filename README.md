@@ -9,6 +9,23 @@ A Telegram bot that handles channel join requests with human verification and su
 - 🔄 Real-time subscription verification
 - 🚀 Easy to configure
 
+## Requirements
+- Python 3.7+
+- python-telegram-bot v20.0+
+
+## Installation
+
+1. **Clone the repository**
+```bash
+git clone https://github.com/yourusername/telegram-channel-join-bot.git
+cd telegram-channel-join-bot
+```
+
+2. **Install dependencies**
+```bash
+pip install -r requirements.txt
+```
+
 ## Quick Start
 
 1. **Create a bot** via [@BotFather](https://t.me/botfather) and get the token
@@ -17,7 +34,6 @@ A Telegram bot that handles channel join requests with human verification and su
 4. **Add channels** to check subscription in `ADS_CHANNELS` list
 5. **Run the bot**:
 ```bash
-pip install python-telegram-bot
 python bot.py
 ```
 
@@ -45,6 +61,23 @@ ADS_CHANNELS = [
 - 🔄 Мгновенная проверка подписки
 - 🚀 Простая настройка
 
+## Требования
+- Python 3.7+
+- python-telegram-bot v20.0+
+
+## Установка
+
+1. **Клонируйте репозиторий**
+```bash
+git clone https://github.com/yourusername/telegram-channel-join-bot.git
+cd telegram-channel-join-bot
+```
+
+2. **Установите зависимости**
+```bash
+pip install -r requirements.txt
+```
+
 ## Быстрый старт
 
 1. **Создайте бота** через [@BotFather](https://t.me/botfather) и получите токен
@@ -53,7 +86,6 @@ ADS_CHANNELS = [
 4. **Добавьте каналы** для проверки подписки в список `ADS_CHANNELS`
 5. **Запустите бота**:
 ```bash
-pip install python-telegram-bot
 python bot.py
 ```
 
