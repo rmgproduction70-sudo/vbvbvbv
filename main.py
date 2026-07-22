@@ -59,18 +59,19 @@ keyboard = [
 reply_markup = InlineKeyboardMarkup(keyboard)
 
 try:
-    # Отправляем сообщение пользователю в ЛС
     await context.bot.send_message(
         chat_id=user.id,
         text="👋 Welcome!\n\nTo join our private channel, please verify that you are not a bot.",
         reply_markup=reply_markup,
         parse_mode="Markdown"
     )
-        logger.info(f"Сообщение отправлено пользователю {user.id}")
-    except Exception as e:
-        logger.error(
-            f"Не удалось отправить сообщение пользователю {user.id}: {e}")
-        # Если не удалось отправить сообщение в ЛС, отклоняем заявку
+
+    logger.info(f"Сообщение отправлено пользователю {user.id}")
+
+except Exception as e:
+    logger.error(
+        f"Не удалось отправить сообщение пользователю {user.id}: {e}"
+    )
         try:
             await join_request.decline()
         except:
