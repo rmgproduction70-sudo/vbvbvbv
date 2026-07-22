@@ -4,7 +4,7 @@ from telegram.ext import Application, CommandHandler, MessageHandler, filters, C
 import logging
 
 # Токен бота
-BOT_TOKEN = "TOKEN"
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 CHANNEL_ID = -1003637836062  # ID канала
 
 # Список рекламных каналов для подписки - ИСПРАВЛЕНО!
