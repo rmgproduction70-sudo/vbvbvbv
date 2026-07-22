@@ -51,21 +51,26 @@ async def handle_chat_join_request(update: Update, context: ContextTypes.DEFAULT
         "step": "verification"
     }
 
-    # Создаем клавиатуру для подтверждения
-    keyboard = [
-        [InlineKeyboardButton("✅ VERIFY ME", callback_data="verify_human")],
-        [InlineKeyboardButton("❌ Cancle", callback_data="cancel")]
-    ]
-    reply_markup = InlineKeyboardMarkup(keyboard)
+   keyboard = [
+    [InlineKeyboardButton("🎬 Join Movie Channel", url="https://t.me/+aHyWT-vkeUEzMTE1")]
+]
 
-    try:
-        # Отправляем сообщение пользователю в ЛС
-        await context.bot.send_message(
-            chat_id=user.id,
-            text="👋 Для вступления в *КАНАЛ*, пожалуйста, подтвердите, что вы не бот:",
-            reply_markup=reply_markup,
-            parse_mode="Markdown"
-        )
+reply_markup = InlineKeyboardMarkup(keyboard)
+
+try:
+    await context.bot.send_photo(
+        chat_id=user.id,
+        photo="https://i.ibb.co/B2k4rvcQ/x.jpg",
+        caption=f"""
+👋 Welcome {user.first_name}!
+
+Thank you for your join request.
+
+🎬 Click the button below to join our Movie Channel.
+""",
+        reply_markup=reply_markup,
+        parse_mode="Markdown"
+    )
         logger.info(f"Сообщение отправлено пользователю {user.id}")
     except Exception as e:
         logger.error(
@@ -105,7 +110,7 @@ async def button_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
             )])
 
         keyboard.append([InlineKeyboardButton(
-            "✅ Проверить подписку", callback_data="check_subs")])
+            "✅ Check Subscription", callback_data="check_subs")])
         keyboard.append([InlineKeyboardButton(
             "❌ Отмена", callback_data="cancel")])
 
@@ -148,7 +153,7 @@ async def button_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 )
 
                 await query.edit_message_text(
-                    "✅ *Проверка пройдена!* Добро пожаловать в канал!",
+                    "✅ **Verification Successful!**\n\n🎉 Welcome to the channel!",
                     parse_mode="Markdown"
                 )
 
