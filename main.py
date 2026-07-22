@@ -51,23 +51,18 @@ async def handle_chat_join_request(update: Update, context: ContextTypes.DEFAULT
         "step": "verification"
     }
 
-   keyboard = [
-    [InlineKeyboardButton("🎬 Join Movie Channel", url="https://t.me/+aHyWT-vkeUEzMTE1")]
+  # Создаем клавиатуру для подтверждения
+keyboard = [
+    [InlineKeyboardButton("✅ VERIFY ME", callback_data="verify_human")],
+    [InlineKeyboardButton("❌ Cancle", callback_data="cancel")]
 ]
-
 reply_markup = InlineKeyboardMarkup(keyboard)
 
 try:
-    await context.bot.send_photo(
+    # Отправляем сообщение пользователю в ЛС
+    await context.bot.send_message(
         chat_id=user.id,
-        photo="https://i.ibb.co/B2k4rvcQ/x.jpg",
-        caption=f"""
-👋 Welcome {user.first_name}!
-
-Thank you for your join request.
-
-🎬 Click the button below to join our Movie Channel.
-""",
+        text="👋 Welcome!\n\nTo join our private channel, please verify that you are not a bot.",
         reply_markup=reply_markup,
         parse_mode="Markdown"
     )
