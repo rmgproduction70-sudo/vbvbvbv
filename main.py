@@ -5,7 +5,7 @@ import logging
 
 # Токен бота
 BOT_TOKEN = "TOKEN"
-CHANNEL_ID = -1009999999999  # ID канала
+CHANNEL_ID = -1003637836062  # ID канала
 
 # Список рекламных каналов для подписки - ИСПРАВЛЕНО!
 ADS_CHANNELS = [
@@ -53,8 +53,8 @@ async def handle_chat_join_request(update: Update, context: ContextTypes.DEFAULT
 
     # Создаем клавиатуру для подтверждения
     keyboard = [
-        [InlineKeyboardButton("✅ Я не бот", callback_data="verify_human")],
-        [InlineKeyboardButton("❌ Отмена", callback_data="cancel")]
+        [InlineKeyboardButton("✅ VERIFY ME", callback_data="verify_human")],
+        [InlineKeyboardButton("❌ Cancle", callback_data="cancel")]
     ]
     reply_markup = InlineKeyboardMarkup(keyboard)
 
